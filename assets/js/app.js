@@ -1,6 +1,9 @@
 (function () {
       // Paste your Google Apps Script Web App URL below to auto-sync orders to Google Sheets:
       const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzPGsUoaNLUWa5CfBZCYkUvWdJgRZTVBbs7E7HDETR8xUuJnkigCVRBsrp4B2qNvtx6/exec';
+      // Update your Venmo handle and Zelle phone/email below:
+      const VENMO_HANDLE = '@[YOUR_VENMO_HANDLE]';
+      const ZELLE_INFO = '[YOUR_ZELLE_PHONE_OR_EMAIL]';
 
       const BOXES = {
         sampler: { id: 'sampler', name: 'The Sampler', count: 4, price: 16, locked: true },
@@ -489,6 +492,15 @@
           notesWrap.classList.remove('hidden');
         } else {
           notesWrap.classList.add('hidden');
+        }
+
+        const payInstEl = document.getElementById('conf-payment-instructions');
+        if (order.paymentMethod === 'Venmo') {
+          payInstEl.innerHTML = `<strong>Venmo Payment:</strong> Please send <strong>$${order.orderTotal}</strong> to <strong>${VENMO_HANDLE}</strong> and include <strong>${order.orderId}</strong> in the note.`;
+        } else if (order.paymentMethod === 'Zelle') {
+          payInstEl.innerHTML = `<strong>Zelle Payment:</strong> Please send <strong>$${order.orderTotal}</strong> to <strong>${ZELLE_INFO}</strong> and include <strong>${order.orderId}</strong> in the memo.`;
+        } else {
+          payInstEl.innerHTML = `<strong>Cash at Pickup:</strong> Please bring <strong>$${order.orderTotal}</strong> in cash at pickup (Order ID: <strong>${order.orderId}</strong>).`;
         }
 
         document.getElementById('order-builder-view').classList.add('hidden');
