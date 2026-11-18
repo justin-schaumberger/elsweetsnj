@@ -366,14 +366,18 @@
             <!-- Step 3: Contact & Payment -->
             <form id="order-form" class="bg-white scallop-border rounded-3xl p-6 space-y-5">
               <h3 class="font-display text-xl font-bold">3. Contact &amp; Payment Info</h3>
-              <div class="grid sm:grid-cols-2 gap-4">
+              <div class="grid sm:grid-cols-3 gap-4">
                 <div>
                   <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Name *</label>
                   <input id="cust-name" type="text" required placeholder="e.g., Maya Patel" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
                 </div>
                 <div>
-                  <label for="cust-contact" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Phone # or Email (for pickup info) *</label>
-                  <input id="cust-contact" type="text" required placeholder="e.g., (201) 555-0192 or maya@email.com" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                  <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Phone Number *</label>
+                  <input id="cust-phone" type="tel" required placeholder="e.g., (201) 555-0192" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                </div>
+                <div>
+                  <label for="cust-email" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Email Address *</label>
+                  <input id="cust-email" type="email" required placeholder="e.g., maya@email.com" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
                 </div>
               </div>
 
@@ -454,8 +458,12 @@
               <div id="conf-cust-name" class="font-bold text-[#4A2511]"></div>
             </div>
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Contact</div>
-              <div id="conf-cust-contact" class="font-bold text-[#4A2511]"></div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Phone</div>
+              <div id="conf-cust-phone" class="font-bold text-[#4A2511]"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Email</div>
+              <div id="conf-cust-email" class="font-bold text-[#4A2511] break-all"></div>
             </div>
             <div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Payment Method</div>

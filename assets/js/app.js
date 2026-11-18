@@ -9,8 +9,8 @@
       const DROP_EVENTS = [
         {
           title: 'Thanksgiving Drop',
-          deadline: '2026-11-19',
-          pickupNote: 'Orders due by Nov 19 • Pickup Nov 25'
+          deadline: '2026-11-19T23:59:59',
+          pickupNote: 'Orders due by Nov 19 • Pickup Nov 25 in Bergen County, NJ'
         }
       ];
 
@@ -426,7 +426,8 @@
         }
 
         const name = document.getElementById('cust-name').value.trim();
-        const contact = document.getElementById('cust-contact').value.trim();
+        const phone = document.getElementById('cust-phone').value.trim();
+        const email = document.getElementById('cust-email').value.trim();
         const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
         const rawNotes = document.getElementById('cust-notes').value.trim();
 
@@ -437,6 +438,11 @@
           ? `${boxesToSubmit[0].name} (${boxesToSubmit[0].count})`
           : boxesToSubmit.map((b) => `${b.name} (${b.count})`).join(' + ');
 
+        const boxDetailsText = boxesToSubmit.map((b, i) =>
+          `Box ${i + 1}: ${b.name} (${b.count} cookies, $${b.price}) — ` +
+          FLAVORS.filter(f => b.counts[f.id] > 0).map(f => `${f.name} x${b.counts[f.id]}`).join(', ')
+        ).join('\n');
+
         const boxBreakdownNote = boxesToSubmit.length > 1
           ? 'Boxes: ' + boxesToSubmit.map((b, i) => `Box ${i + 1} [${b.name}: ${FLAVORS.filter(f => b.counts[f.id] > 0).map(f => f.short + ' x' + b.counts[f.id]).join(', ')}]`).join('; ')
           : '';
@@ -446,7 +452,8 @@
           orderId: 'EL-' + String(Math.floor(1000 + Math.random() * 9000)),
           timestamp: new Date().toLocaleDateString(),
           customerName: name,
-          contact: contact,
+          phone: phone,
+          email: email,
           boxSize: boxSizeLabel,
           bbChocChip: sumFlavor('bb_choc_chip'),
           cookiesCream: sumFlavor('cookies_cream'),
@@ -455,7 +462,11 @@
           totalCookies: totalCookies,
           orderTotal: orderTotal,
           paymentMethod: paymentMethod,
-          notes: combinedNotes
+          notes: combinedNotes,
+          rawNotes: rawNotes,
+          boxDetailsText: boxDetailsText,
+          venmoHandle: VENMO_HANDLE,
+          zelleInfo: ZELLE_INFO
         };
 
         // Clear cart, builder, and form completely
@@ -474,7 +485,8 @@
         document.getElementById('conf-order-id').textContent = order.orderId;
         document.getElementById('conf-order-date').textContent = order.timestamp;
         document.getElementById('conf-cust-name').textContent = order.customerName;
-        document.getElementById('conf-cust-contact').textContent = order.contact;
+        document.getElementById('conf-cust-phone').textContent = order.phone;
+        document.getElementById('conf-cust-email').textContent = order.email;
         document.getElementById('conf-payment').textContent = order.paymentMethod;
         document.getElementById('conf-total-cookies').textContent = order.totalCookies;
         document.getElementById('conf-order-total').textContent = '$' + order.orderTotal;
@@ -548,7 +560,8 @@
         const summary = [
           `ELSweets Order ${o.orderId}`,
           `Name: ${o.customerName}`,
-          `Contact: ${o.contact}`,
+          `Phone: ${o.phone}`,
+          `Email: ${o.email}`,
           `Box: ${o.boxSize} — $${o.orderTotal}`,
           `• Brown Butter Choc Chip: ${o.bbChocChip}`,
           `• Cookies & Cream: ${o.cookiesCream}`,
