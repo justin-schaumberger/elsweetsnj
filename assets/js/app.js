@@ -290,24 +290,7 @@
         URL.revokeObjectURL(url);
       }
 
-      function renderSessionOrders() {
-        const card = document.getElementById('session-orders-card');
-        const list = document.getElementById('session-orders-list');
-        document.getElementById('session-order-count').textContent = state.sessionOrders.length;
-        if (!state.sessionOrders.length) {
-          card.classList.add('hidden');
-          return;
-        }
-        card.classList.remove('hidden');
-        list.innerHTML = state.sessionOrders.slice().reverse().map((o) => `
-          <div class="p-2.5 rounded-xl border border-[#4A2511]/30 bg-[#FDF6EC] flex justify-between items-center gap-2">
-            <div>
-              <div class="font-bold">${o.orderId} • ${o.customerName}</div>
-              <div class="text-[#6E3B23]">${o.boxSize} ($${o.orderTotal}) • ${o.paymentMethod}</div>
-            </div>
-          </div>
-        `).join('');
-      }
+      function renderSessionOrders() {}
 
       function renderReviews() {
         const container = document.getElementById('customer-reviews-list');
@@ -562,7 +545,8 @@
         downloadCsv([state.lastOrder], `elsweets_order_${state.lastOrder.orderId}.csv`);
       });
 
-      document.getElementById('download-all-csv-btn').addEventListener('click', () => {
+      const dlAllBtn = document.getElementById('download-all-csv-btn');
+      if (dlAllBtn) dlAllBtn.addEventListener('click', () => {
         if (!state.sessionOrders.length) return;
         downloadCsv(state.sessionOrders, 'elsweets_all_orders.csv');
       });
