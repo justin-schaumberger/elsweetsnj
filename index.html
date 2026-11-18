@@ -491,6 +491,8 @@
         <div class="grid lg:grid-cols-5 gap-8 items-start">
           <form id="review-form" name="reviews" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lg:col-span-2 bg-white scallop-border rounded-3xl p-6 space-y-4">
             <input type="hidden" name="form-name" value="reviews" />
+            <input type="hidden" name="review-form" value="reviews" />
+            <input type="hidden" name="review-id" id="rev-id-input" value="" />
             <input type="hidden" name="rating" id="rev-rating-input" value="5" />
             <p class="hidden">
               <label>Don't fill this out: <input name="bot-field" /></label>
@@ -498,7 +500,7 @@
             <h3 class="font-display text-xl font-bold">Leave a Review</h3>
             <div>
               <label for="rev-name" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Name *</label>
-              <input id="rev-name" name="name" type="text" required placeholder="e.g., Jordan K." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+              <input id="rev-name" name="name" type="text" required maxlength="80" placeholder="e.g., Jordan K." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
             </div>
             <div>
               <label for="rev-flavor" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Favorite Flavor</label>
@@ -522,8 +524,10 @@
             </div>
             <div>
               <label for="rev-text" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Review *</label>
-              <textarea id="rev-text" name="review" rows="3" required placeholder="Tell us what you loved..." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]"></textarea>
+              <textarea id="rev-text" name="review" rows="3" required maxlength="2000" placeholder="Tell us what you loved..." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]"></textarea>
             </div>
+            <p class="text-xs text-[#6E3B23]">Your name, rating, favorite flavor, and review appear publicly once your submission is processed.</p>
+            <p id="review-form-status" class="text-sm text-[#6E3B23]" role="status" aria-live="polite"></p>
             <button type="submit" class="btn-choco w-full py-2.5 rounded-full font-display font-bold text-sm">
               Post Review
             </button>
@@ -531,7 +535,7 @@
 
           <div class="lg:col-span-3 space-y-4">
             <h3 class="font-display text-xl font-bold">Recent Customer Reviews</h3>
-            <div id="customer-reviews-list" class="space-y-4">
+            <div id="customer-reviews-list" class="space-y-4" aria-live="polite">
               <!-- Populated by JS -->
             </div>
           </div>
