@@ -29,7 +29,7 @@
           id: 'biscoff',
           name: 'Brown Butter Biscoff Cookie Butter',
           short: 'BB Biscoff',
-          img: 'assets/images/cookie_biscoff.jpg'
+          img: 'assets/images/cookie_biscoff.png'
         }
       ];
 
