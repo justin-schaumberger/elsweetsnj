@@ -449,7 +449,7 @@
 
         const order = {
           orderId: 'EL-' + String(Math.floor(1000 + Math.random() * 9000)),
-          timestamp: new Date().toLocaleString(),
+          timestamp: new Date().toLocaleDateString(),
           customerName: name,
           contact: contact,
           boxSize: boxSizeLabel,
