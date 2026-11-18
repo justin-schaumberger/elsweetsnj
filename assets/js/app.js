@@ -1,4 +1,6 @@
 (function () {
+
+      const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzPGsUoaNLUWa5CfBZCYkUvWdJgRZTVBbs7E7HDETR8xUuJnkigCVRBsrp4B2qNvtx6/exec';
       const BOXES = {
         sampler: { id: 'sampler', name: 'The Sampler', count: 4, price: 16, locked: true },
         snack: { id: 'snack', name: 'The Snack', count: 6, price: 23, locked: false },
@@ -557,12 +559,6 @@
         showToast('Thank you for your review!');
       });
 
-      // Owner Setup Modal
-      const modal = document.getElementById('owner-setup-modal');
-      document.getElementById('open-owner-setup-btn').addEventListener('click', () => {
-        document.getElementById('webhook-url-input').value = state.webhookUrl || '';
-        modal.classList.remove('hidden');
-      });
       document.getElementById('close-owner-setup-btn').addEventListener('click', () => {
         modal.classList.add('hidden');
       });
