@@ -525,11 +525,23 @@
       });
 
       // Review Form
-      document.getElementById('review-form').addEventListener('submit', (e) => {
+      document.getElementById('review-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('rev-name').value.trim();
         const flavor = document.getElementById('rev-flavor').value;
         const text = document.getElementById('rev-text').value.trim();
+
+        const ratingInput = document.getElementById('rev-rating-input');
+        if (ratingInput) ratingInput.value = state.reviewRating;
+        try {
+          const body = new URLSearchParams(new FormData(e.target)).toString();
+          await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body
+          });
+        } catch (err) {}
+
         state.reviews.push({
           name,
           flavor,
