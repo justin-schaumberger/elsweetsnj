@@ -1,6 +1,7 @@
 (function () {
-
+      // Paste your Google Apps Script Web App URL below to auto-sync orders to Google Sheets:
       const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzPGsUoaNLUWa5CfBZCYkUvWdJgRZTVBbs7E7HDETR8xUuJnkigCVRBsrp4B2qNvtx6/exec';
+
       const BOXES = {
         sampler: { id: 'sampler', name: 'The Sampler', count: 4, price: 16, locked: true },
         snack: { id: 'snack', name: 'The Snack', count: 6, price: 23, locked: false },
@@ -42,8 +43,7 @@
         cart: [],
         lastOrder: null,
         sessionOrders: [],
-        reviews: null,
-        reviewsError: false,
+        reviews: [],
         reviewRating: 5,
         webhookUrl: ''
       };
@@ -63,8 +63,9 @@
         } catch (e) {}
       }
 
+      state.reviews = loadStorage('elsweets_reviews_v1', []);
       state.sessionOrders = loadStorage('elsweets_orders_v1', []);
-      state.webhookUrl = loadStorage('elsweets_webhook_v1', '');
+      state.webhookUrl = GOOGLE_SHEETS_WEBHOOK_URL || loadStorage('elsweets_webhook_v1', '');
 
       function showToast(msg) {
         const t = document.getElementById('toast');
@@ -91,7 +92,6 @@
 
       function switchTab(tabId) {
         state.activeTab = tabId;
-        if (tabId === 'reviews') loadReviews();
         document.querySelectorAll('.tab-panel').forEach((p) => {
           p.classList.toggle('hidden', p.id !== 'tab-' + tabId);
         });
@@ -311,14 +311,6 @@
 
       function renderReviews() {
         const container = document.getElementById('customer-reviews-list');
-        if (state.reviewsError) {
-          container.innerHTML = '<div class="bg-white scallop-border-sm rounded-2xl p-6 text-center text-sm text-[#6E3B23]">Reviews could not be loaded. <button type="button" data-retry-reviews class="underline font-bold">Try again</button></div>';
-          return;
-        }
-        if (state.reviews === null) {
-          container.innerHTML = '<p class="text-sm text-[#6E3B23]">Loading reviews...</p>';
-          return;
-        }
         if (!state.reviews.length) {
           container.innerHTML = `
             <div class="bg-white scallop-border-sm rounded-2xl p-6 text-center text-sm text-[#6E3B23]">
@@ -327,77 +319,27 @@
           `;
           return;
         }
-        container.innerHTML = state.reviews.map((r) => `
+        container.innerHTML = state.reviews.slice().reverse().map((r) => `
           <div class="bg-white scallop-border-sm rounded-2xl p-5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="text-[#E85D75] text-sm font-bold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FCF0EC] border border-[#4A2511]">${escapeHtml(r.flavor)}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FCF0EC] border border-[#4A2511]">${r.flavor}</span>
             </div>
-            <p class="text-sm text-[#4A2511]">"${escapeHtml(r.text)}"</p>
-            <p class="text-xs font-bold text-[#6E3B23]">— ${escapeHtml(r.name)} • ${new Date(r.createdAt).toLocaleDateString()}</p>
+            <p class="text-sm text-[#4A2511]">"${r.text.replace(/</g, '&lt;')}"</p>
+            <p class="text-xs font-bold text-[#6E3B23]">— ${r.name.replace(/</g, '&lt;')} • ${r.date}</p>
           </div>
         `).join('');
-        if (state.reviews.length === 100) {
-          const note = document.createElement('p');
-          note.className = 'text-xs text-[#6E3B23]';
-          note.textContent = 'Showing the 100 most recent customer reviews.';
-          container.appendChild(note);
-        }
-      }
-
-      function escapeHtml(value) {
-        const element = document.createElement('span');
-        element.textContent = value;
-        return element.innerHTML;
-      }
-
-      let reviewsLoading = false;
-      async function loadReviews() {
-        if (reviewsLoading) return;
-        reviewsLoading = true;
-        state.reviewsError = false;
-        renderReviews();
-        try {
-          const response = await fetch('/api/reviews', { cache: 'no-store' });
-          if (!response.ok) throw new Error('Could not load reviews');
-          const data = await response.json();
-          state.reviews = data.reviews;
-        } catch {
-          state.reviewsError = true;
-        } finally {
-          reviewsLoading = false;
-          renderReviews();
-        }
-      }
-
-      let reviewRefreshTimer;
-      function refreshSubmittedReview(id, remaining = 5) {
-        reviewRefreshTimer = setTimeout(async () => {
-          await loadReviews();
-          if (state.reviews?.some((review) => review.id === id)) {
-            document.getElementById('review-form-status').textContent = 'Thank you! Your review is now published.';
-          } else if (remaining > 1) {
-            refreshSubmittedReview(id, remaining - 1);
-          }
-        }, 2000);
       }
 
       function renderStarPicker() {
         document.querySelectorAll('#star-rating-picker .star-btn').forEach((btn) => {
           const val = Number(btn.getAttribute('data-star'));
           btn.textContent = val <= state.reviewRating ? '★' : '☆';
-          btn.setAttribute('aria-label', val + (val === 1 ? ' star' : ' stars'));
-          btn.setAttribute('aria-pressed', String(val === state.reviewRating));
         });
-        document.getElementById('rev-rating-input').value = state.reviewRating;
       }
 
       // Event Delegation
       document.addEventListener('click', (e) => {
-        if (e.target.closest('[data-retry-reviews]')) {
-          loadReviews();
-          return;
-        }
         const navBtn = e.target.closest('[data-nav]');
         if (navBtn) {
           switchTab(navBtn.getAttribute('data-nav'));
@@ -543,7 +485,7 @@
             await fetch(state.webhookUrl, {
               method: 'POST',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(order)
             });
             syncStatus.textContent = 'Sent to Google Sheets! You can also copy your summary or download a CSV backup below.';
@@ -588,43 +530,45 @@
       // Review Form
       document.getElementById('review-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const form = e.target;
-        const button = form.querySelector('button[type="submit"]');
-        if (button.disabled) return;
-        const status = document.getElementById('review-form-status');
-        document.getElementById('rev-name').value = document.getElementById('rev-name').value.trim();
-        document.getElementById('rev-text').value = document.getElementById('rev-text').value.trim();
-        if (!form.reportValidity()) return;
+        const name = document.getElementById('rev-name').value.trim();
+        const flavor = document.getElementById('rev-flavor').value;
+        const text = document.getElementById('rev-text').value.trim();
 
-        document.getElementById('rev-rating-input').value = state.reviewRating;
-        const idInput = document.getElementById('rev-id-input');
-        if (!idInput.value) idInput.value = crypto.randomUUID();
-        const submittedId = idInput.value;
-        button.disabled = true;
-        button.textContent = 'Submitting...';
-        status.textContent = '';
+        const ratingInput = document.getElementById('rev-rating-input');
+        if (ratingInput) ratingInput.value = state.reviewRating;
         try {
-          const body = new URLSearchParams(new FormData(form)).toString();
-          const response = await fetch('/', {
+          const body = new URLSearchParams(new FormData(e.target)).toString();
+          await fetch('/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body
           });
-          if (!response.ok) throw new Error('Review submission failed');
-          form.reset();
-          state.reviewRating = 5;
-          renderStarPicker();
-          status.textContent = 'Thank you! Your review has been submitted and appears publicly once it is processed.';
-          clearTimeout(reviewRefreshTimer);
-          refreshSubmittedReview(submittedId);
-        } catch {
-          status.textContent = 'Your review could not be submitted. Please try again. Your entries have been kept.';
-        } finally {
-          button.disabled = false;
-          button.textContent = 'Post Review';
-        }
+        } catch (err) {}
+
+        state.reviews.push({
+          name,
+          flavor,
+          rating: state.reviewRating,
+          text,
+          date: new Date().toLocaleDateString()
+        });
+        saveStorage('elsweets_reviews_v1', state.reviews);
+        e.target.reset();
+        state.reviewRating = 5;
+        renderStarPicker();
+        renderReviews();
+        showToast('Thank you for your review!');
       });
 
+      // Owner Setup Modal
+      const modal = document.getElementById('owner-setup-modal');
+      const openSetupBtn = document.getElementById('open-owner-setup-btn');
+      if (openSetupBtn) {
+        openSetupBtn.addEventListener('click', () => {
+          document.getElementById('webhook-url-input').value = state.webhookUrl || '';
+          modal.classList.remove('hidden');
+        });
+      }
       document.getElementById('close-owner-setup-btn').addEventListener('click', () => {
         modal.classList.add('hidden');
       });
@@ -643,5 +587,5 @@
       renderOrderBuilder();
       renderSessionOrders();
       renderStarPicker();
-      loadReviews();
+      renderReviews();
     })();
