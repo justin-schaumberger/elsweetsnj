@@ -463,10 +463,11 @@
           notes: combinedNotes
         };
 
+        // Clear cart, builder, and form completely
         state.cart = [];
-        if (!box.locked) {
-          state.counts = { bb_choc_chip: 0, cookies_cream: 0, kinder_bueno: 0, biscoff: 0 };
-        }
+        state.boxId = 'regular';
+        state.counts = { bb_choc_chip: 0, cookies_cream: 0, kinder_bueno: 0, biscoff: 0 };
+        e.target.reset();
         renderOrderBuilder();
 
         state.lastOrder = order;
@@ -474,13 +475,46 @@
         saveStorage('elsweets_orders_v1', state.sessionOrders);
         renderSessionOrders();
 
-        const confCard = document.getElementById('order-confirmation-card');
+        // Populate full Order Summary view
         document.getElementById('conf-order-id').textContent = order.orderId;
-        const syncStatus = document.getElementById('conf-sync-status');
+        document.getElementById('conf-order-date').textContent = order.timestamp;
+        document.getElementById('conf-cust-name').textContent = order.customerName;
+        document.getElementById('conf-cust-contact').textContent = order.contact;
+        document.getElementById('conf-payment').textContent = order.paymentMethod;
+        document.getElementById('conf-total-cookies').textContent = order.totalCookies;
+        document.getElementById('conf-order-total').textContent = '$' + order.orderTotal;
 
+        const boxesEl = document.getElementById('conf-boxes-list');
+        boxesEl.innerHTML = boxesToSubmit.map((b, idx) => {
+          const items = FLAVORS.filter((f) => b.counts[f.id] > 0)
+            .map((f) => `<div class="flex justify-between text-xs text-[#6E3B23]"><span>${f.name}</span><span class="font-bold">×${b.counts[f.id]}</span></div>`)
+            .join('');
+          return `
+            <div class="p-3.5 rounded-2xl border-2 border-[#4A2511] bg-[#FDF6EC] space-y-1.5">
+              <div class="flex justify-between font-display font-bold text-[#4A2511]">
+                <span>Box ${idx + 1}: ${b.name} (${b.count} cookies)</span>
+                <span>$${b.price}</span>
+              </div>
+              ${items}
+            </div>
+          `;
+        }).join('');
+
+        const notesWrap = document.getElementById('conf-notes-wrap');
+        if (rawNotes) {
+          document.getElementById('conf-notes').textContent = rawNotes;
+          notesWrap.classList.remove('hidden');
+        } else {
+          notesWrap.classList.add('hidden');
+        }
+
+        document.getElementById('order-builder-view').classList.add('hidden');
+        document.getElementById('order-summary-view').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        const syncStatus = document.getElementById('conf-sync-status');
         if (state.webhookUrl) {
-          syncStatus.textContent = 'Sending order to Google Sheets...';
-          confCard.classList.remove('hidden');
+          syncStatus.textContent = 'Saving your order...';
           try {
             await fetch(state.webhookUrl, {
               method: 'POST',
@@ -488,15 +522,20 @@
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(order)
             });
-            syncStatus.textContent = 'Sent to Google Sheets! You can also copy your summary or download a CSV backup below.';
+            syncStatus.textContent = 'Order received! We will reach out with pickup instructions soon.';
           } catch (err) {
-            syncStatus.textContent = 'Could not reach Google Sheets—use Copy Summary or Download CSV below.';
+            syncStatus.textContent = 'Order summary ready—please copy your summary above if needed.';
           }
         } else {
-          syncStatus.textContent = 'Order ready! Copy your summary or download the CSV row to paste into your Google Sheet tracker.';
-          confCard.classList.remove('hidden');
+          syncStatus.textContent = 'Order summary ready! Copy your summary above to send with your order.';
         }
-        showToast('Order ' + order.orderId + ' created!');
+        showToast('Order ' + order.orderId + ' submitted!');
+      });
+
+      document.getElementById('new-order-btn').addEventListener('click', () => {
+        document.getElementById('order-summary-view').classList.add('hidden');
+        document.getElementById('order-builder-view').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       document.getElementById('copy-order-btn').addEventListener('click', () => {
@@ -517,7 +556,8 @@
         copyText(summary);
       });
 
-      document.getElementById('download-single-csv-btn').addEventListener('click', () => {
+      const dlSingleBtn = document.getElementById('download-single-csv-btn');
+      if (dlSingleBtn) dlSingleBtn.addEventListener('click', () => {
         if (!state.lastOrder) return;
         downloadCsv([state.lastOrder], `elsweets_order_${state.lastOrder.orderId}.csv`);
       });

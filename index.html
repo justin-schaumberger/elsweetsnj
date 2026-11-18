@@ -93,7 +93,7 @@
                 <img src="assets/images/cookie_kinder_bueno.png" alt="Kinder Bueno cookie" class="w-full h-36 sm:h-44 object-contain bg-[#FCF0EC] p-1.5" />
               </div>
               <div class="rounded-2xl overflow-hidden border-2 border-[#4A2511] bg-[#FCF0EC]">
-                <img src="assets/images/cookie_biscoff.png" alt="Brown Butter Biscoff Cookie Butter cookie" class="w-full h-36 sm:h-44 object-contain bg-[#FCF0EC] p-3" />
+                <img src="assets/images/cookie_biscoff.png" alt="Brown Butter Biscoff Cookie Butter cookie" class="w-full h-36 sm:h-44 object-contain bg-[#FCF0EC] p-1.5" />
               </div>
             </div>
             <p class="text-center text-xs font-bold uppercase tracking-widest text-[#6E3B23] mt-3">
@@ -289,9 +289,10 @@
             <p class="text-xs font-bold uppercase tracking-widest text-[#E85D75]">Custom Box Builder</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#4A2511]">Order Your Cookies</h2>
           </div>
+
         </div>
 
-        <div class="grid lg:grid-cols-3 gap-8 items-start">
+        <div id="order-builder-view" class="grid lg:grid-cols-3 gap-8 items-start">
           <!-- Left 2 Columns: Builder Steps -->
           <div class="lg:col-span-2 space-y-6">
 
@@ -415,22 +416,7 @@
                 <p><strong>Pickup:</strong> Bergen County, NJ (details sent via your phone/email)</p>
               </div>
 
-              <!-- Confirmation Card (shown after submit) -->
-              <div id="order-confirmation-card" class="hidden bg-[#FCF0EC] border-2 border-[#4A2511] rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#E85D75]">Order Ready!</span>
-                  <span id="conf-order-id" class="text-xs font-mono font-bold text-[#4A2511]"></span>
-                </div>
-                <p class="text-xs text-[#4A2511]" id="conf-sync-status"></p>
-                <div class="flex flex-col gap-2">
-                  <button type="button" id="copy-order-btn" class="btn-pink w-full py-2 rounded-full text-xs font-bold">
-                    📋 Copy Order Summary
-                  </button>
-                  <button type="button" id="download-single-csv-btn" class="btn-choco w-full py-2 rounded-full text-xs font-bold">
-                    ⬇️ Download CSV Row for Google Sheet
-                  </button>
-                </div>
-              </div>
+
             </div>
 
             <!-- Session Orders Export Card -->
@@ -443,6 +429,64 @@
               </div>
               <div id="session-orders-list" class="space-y-2 text-xs max-h-56 overflow-y-auto"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Full Order Summary Page (shown after submit) -->
+        <div id="order-summary-view" class="hidden max-w-2xl mx-auto bg-white scallop-border rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#4A2511] pb-4">
+            <div>
+              <span class="inline-block bg-[#FCF0EC] border border-[#4A2511] text-[#E85D75] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                Order Confirmed!
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#4A2511] mt-2">Thank you for your order!</h3>
+            </div>
+            <div class="text-right">
+              <div id="conf-order-id" class="font-mono font-bold text-base text-[#4A2511]"></div>
+              <div id="conf-order-date" class="text-xs text-[#6E3B23]"></div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 bg-[#FDF6EC] rounded-2xl p-4 border-2 border-[#4A2511]/20 text-sm">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Customer</div>
+              <div id="conf-cust-name" class="font-bold text-[#4A2511]"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Contact</div>
+              <div id="conf-cust-contact" class="font-bold text-[#4A2511]"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Payment Method</div>
+              <div id="conf-payment" class="font-bold text-[#4A2511]"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Pickup</div>
+              <div class="font-semibold text-[#4A2511]">Bergen County, NJ (details sent shortly)</div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-lg text-[#4A2511]">Order Details</h4>
+            <div id="conf-boxes-list" class="space-y-2.5 text-sm"></div>
+            <div class="flex items-center justify-between border-t-2 border-[#4A2511] pt-3 font-display font-bold text-lg">
+              <span>Total (<span id="conf-total-cookies">0</span> cookies)</span>
+              <span id="conf-order-total" class="text-[#E85D75]">$0</span>
+            </div>
+            <div id="conf-notes-wrap" class="hidden text-xs bg-[#FCF0EC] rounded-xl p-3 border border-[#4A2511]/25">
+              <strong>Notes:</strong> <span id="conf-notes"></span>
+            </div>
+          </div>
+
+          <p id="conf-sync-status" class="text-xs text-[#6E3B23]"></p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="copy-order-btn" class="btn-pink flex-1 py-3 px-5 rounded-full font-display font-bold text-sm">
+              📋 Copy Order Summary
+            </button>
+            <button type="button" id="new-order-btn" class="btn-choco flex-1 py-3 px-5 rounded-full font-display font-bold text-sm">
+              ← Place Another Order
+            </button>
           </div>
         </div>
       </div>
@@ -488,8 +532,6 @@
         <div class="grid lg:grid-cols-5 gap-8 items-start">
           <form id="review-form" name="reviews" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lg:col-span-2 bg-white scallop-border rounded-3xl p-6 space-y-4">
             <input type="hidden" name="form-name" value="reviews" />
-            <input type="hidden" name="review-form" value="reviews" />
-            <input type="hidden" name="review-id" id="rev-id-input" value="" />
             <input type="hidden" name="rating" id="rev-rating-input" value="5" />
             <p class="hidden">
               <label>Don't fill this out: <input name="bot-field" /></label>
@@ -497,7 +539,7 @@
             <h3 class="font-display text-xl font-bold">Leave a Review</h3>
             <div>
               <label for="rev-name" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Name *</label>
-              <input id="rev-name" name="name" type="text" required maxlength="80" placeholder="e.g., Jordan K." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+              <input id="rev-name" name="name" type="text" required placeholder="e.g., Jordan K." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
             </div>
             <div>
               <label for="rev-flavor" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Favorite Flavor</label>
@@ -521,10 +563,8 @@
             </div>
             <div>
               <label for="rev-text" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Review *</label>
-              <textarea id="rev-text" name="review" rows="3" required maxlength="2000" placeholder="Tell us what you loved..." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]"></textarea>
+              <textarea id="rev-text" name="review" rows="3" required placeholder="Tell us what you loved..." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]"></textarea>
             </div>
-            <p class="text-xs text-[#6E3B23]">Your name, rating, favorite flavor, and review appear publicly once your submission is processed.</p>
-            <p id="review-form-status" class="text-sm text-[#6E3B23]" role="status" aria-live="polite"></p>
             <button type="submit" class="btn-choco w-full py-2.5 rounded-full font-display font-bold text-sm">
               Post Review
             </button>
@@ -532,7 +572,7 @@
 
           <div class="lg:col-span-3 space-y-4">
             <h3 class="font-display text-xl font-bold">Recent Customer Reviews</h3>
-            <div id="customer-reviews-list" class="space-y-4" aria-live="polite">
+            <div id="customer-reviews-list" class="space-y-4">
               <!-- Populated by JS -->
             </div>
           </div>
