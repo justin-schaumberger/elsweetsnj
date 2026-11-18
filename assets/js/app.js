@@ -4,6 +4,15 @@
       // Update your Venmo handle and Zelle phone/email below:
       const VENMO_HANDLE = '@[YOUR_VENMO_HANDLE]';
       const ZELLE_INFO = '[YOUR_ZELLE_PHONE_OR_EMAIL]';
+      // Optional upcoming drop events (general orders always stay open):
+      // Add or edit events below; past deadlines automatically fall back to general ordering.
+      const DROP_EVENTS = [
+        {
+          title: 'Thanksgiving Drop',
+          deadline: '2026-11-19',
+          pickupNote: 'Orders due by Nov 19 • Pickup Nov 25'
+        }
+      ];
 
       const BOXES = {
         sampler: { id: 'sampler', name: 'The Sampler', count: 4, price: 16, locked: true },
@@ -619,7 +628,50 @@
         showToast(val ? 'Google Sheets auto-sync URL saved!' : 'Auto-sync URL cleared.');
       });
 
+      function renderDropBanner() {
+        const el = document.getElementById('drop-event-banner');
+        if (!el) return;
+        const now = Date.now();
+        const active = (DROP_EVENTS || []).find((ev) => !ev.deadline || new Date(ev.deadline).getTime() > now);
+        if (!active) {
+          el.innerHTML = `
+            <div class="flex items-center gap-2.5 text-sm">
+              <span class="text-lg">🍪</span>
+              <div>
+                <span class="font-display font-bold text-[#4A2511]">Orders Always Open</span>
+                <span class="text-[#6E3B23]"> — Baked fresh to order in Bergen County, NJ.</span>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-[#4A2511] text-[#4A2511]">Open Now</span>
+          `;
+          return;
+        }
+        let countdownHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#E85D75] text-white">Special Drop</span>';
+        if (active.deadline) {
+          const diff = Math.max(0, new Date(active.deadline).getTime() - now);
+          const days = Math.floor(diff / 86400000);
+          const hrs = Math.floor((diff % 86400000) / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const parts = [];
+          if (days > 0) parts.push(days + 'd');
+          parts.push(hrs + 'h', mins + 'm');
+          countdownHtml = `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#E85D75] text-white">⏳ ${parts.join(' ')} left for this drop</span>`;
+        }
+        el.innerHTML = `
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-lg">✨</span>
+            <div>
+              <span class="font-display font-bold text-[#4A2511]">${active.title}</span>
+              <span class="text-[#6E3B23]"> — ${active.pickupNote} (General orders always open)</span>
+            </div>
+          </div>
+          ${countdownHtml}
+        `;
+      }
+
       // Initial render
+      renderDropBanner();
+      setInterval(renderDropBanner, 60000);
       renderOrderBuilder();
       renderSessionOrders();
       renderStarPicker();
