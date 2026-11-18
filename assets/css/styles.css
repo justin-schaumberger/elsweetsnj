@@ -1,0 +1,86 @@
+:root {
+      --choco: #4A2511;
+      --cocoa: #6E3B23;
+      --cream: #FDF6EC;
+      --blush: #F9D5E5;
+      --blush-soft: #FCEBF2;
+      --coral: #E85D75;
+    }
+    body {
+      background-color: var(--cream);
+      color: var(--choco);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+    .font-retro {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .gingham-bg {
+      background-color: #FDF6EC;
+      background-image:
+        linear-gradient(90deg, rgba(249, 213, 229, 0.42) 50%, transparent 50%),
+        linear-gradient(rgba(249, 213, 229, 0.42) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+    .wordmark-shadow {
+      color: #FDF6EC;
+      -webkit-text-stroke: 2px #4A2511;
+      text-shadow:
+        2px 2px 0 #4A2511,
+        4px 4px 0 #E85D75;
+    }
+    .scallop-border {
+      border: 2.5px solid var(--choco);
+      box-shadow: 0 4px 0 var(--choco);
+    }
+    .scallop-border-sm {
+      border: 2px solid var(--choco);
+      box-shadow: 0 3px 0 var(--choco);
+    }
+    .btn-choco {
+      background-color: var(--choco);
+      color: var(--cream);
+      border: 2px solid var(--choco);
+      box-shadow: 0 3px 0 #E85D75;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-choco:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #E85D75;
+    }
+    .btn-choco:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #E85D75;
+    }
+    .btn-choco:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-pink {
+      background-color: var(--blush);
+      color: var(--choco);
+      border: 2px solid var(--choco);
+      box-shadow: 0 3px 0 var(--choco);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-pink:hover {
+      transform: translateY(-1px);
+      background-color: #f6c3da;
+    }
+    .tab-btn.active {
+      background-color: var(--choco);
+      color: var(--cream);
+      box-shadow: 0 2px 0 var(--coral);
+    }
+    .star-btn {
+      transition: transform 0.1s ease;
+    }
+    .star-btn:hover {
+      transform: scale(1.15);
+    }
+    .editable-slot {
+      border: 2px dashed var(--coral);
+      background-color: #FFF9FB;
+    }
