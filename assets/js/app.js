@@ -6,7 +6,8 @@
 
   // Emergency / manual overrides:
   const SITE_PAUSED = false;      // Set true to pause ordering and show DM @elsweetsnj message
-  const PROMO_SOLD_OUT = false;   // Set true when free gift Samplers are sold out
+  const PROMO_SOLD_OUT = false;   // Manual override; also auto-updates from Google Sheet doGet()
+  let promoSoldOutLive = PROMO_SOLD_OUT;
 
   // December Drop Schedule (Eastern Time: -05:00)
   const DEC_OPEN_TIME = new Date('2026-12-04T18:00:00-05:00').getTime();
@@ -166,7 +167,7 @@
     // Promo sold out toggle
     const promoBadge = document.getElementById('promo-badge');
     const promoCopy = document.getElementById('promo-copy');
-    if (PROMO_SOLD_OUT && promoBadge && promoCopy) {
+    if (promoSoldOutLive && promoBadge && promoCopy) {
       promoBadge.textContent = 'Promo Sold Out';
       promoCopy.textContent = 'All free holiday gift Samplers have been claimed! You can still order any Sampler, Snack, Regular, or Party box.';
     }
@@ -252,7 +253,7 @@
   function hasQualifyingGiftBox() {
     const inCart = state.cart.some((b) => b.boxId === 'regular' || b.boxId === 'party');
     const currentFull = totalSelected() === BOXES[state.boxId].count && (state.boxId === 'regular' || state.boxId === 'party');
-    return !PROMO_SOLD_OUT && (inCart || currentFull);
+    return !promoSoldOutLive && (inCart || currentFull);
   }
 
   function selectBox(boxId) {
@@ -571,7 +572,7 @@
       ? `Custom request: ${customPickup}`
       : pickupSel;
 
-    const freeGiftFor = (!PROMO_SOLD_OUT && boxesToSubmit.some((b) => b.boxId === 'regular' || b.boxId === 'party'))
+    const freeGiftFor = (!promoSoldOutLive && boxesToSubmit.some((b) => b.boxId === 'regular' || b.boxId === 'party'))
       ? (document.getElementById('free-gift-for').value.trim() || 'Requested (no name entered)')
       : '';
 
@@ -769,8 +770,22 @@
     showToast('Thank you! Your review has been submitted.');
   });
 
+  async function checkPromoStatus() {
+    if (PROMO_SOLD_OUT || !state.webhookUrl) return;
+    try {
+      const res = await fetch(state.webhookUrl);
+      const data = await res.json();
+      if (typeof data.promoSoldOut === 'boolean') {
+        promoSoldOutLive = data.promoSoldOut;
+        renderScheduleAndPromo();
+        renderOrderBuilder();
+      }
+    } catch (err) {}
+  }
+
   // Initial render & 1-minute schedule check
   renderScheduleAndPromo();
+  checkPromoStatus();
   setInterval(renderScheduleAndPromo, 60000);
   renderOrderBuilder();
   renderStarPicker();
