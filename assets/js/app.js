@@ -10,7 +10,8 @@
   let promoSoldOutLive = PROMO_SOLD_OUT;
 
   // December Drop Schedule (Eastern Time: -05:00)
-  const DEC_OPEN_TIME = new Date('2026-12-04T18:00:00-05:00').getTime();
+  const DEC_OPEN_TIME = new Date('2026-12-01T00:00:00-05:00').getTime();
+  //const DEC_OPEN_TIME = new Date('2026-12-04T18:00:00-05:00').getTime();
   const ROUND_1_CLOSE = new Date('2026-12-11T20:00:00-05:00').getTime();
   const ROUND_2_CLOSE = new Date('2026-12-17T20:00:00-05:00').getTime();
   const SEASON_WRAP   = new Date('2026-12-24T00:00:00-05:00').getTime();
