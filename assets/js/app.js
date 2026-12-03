@@ -587,8 +587,9 @@
     const refOther = document.getElementById('referral-other-text').value.trim();
     const referralSource = refSel === 'Other' && refOther ? `Other: ${refOther}` : refSel;
 
-    const sumFlavor = (fid) => boxesToSubmit.reduce((acc, b) => acc + (b.counts[fid] || 0), 0);
-    const totalCookies = boxesToSubmit.reduce((acc, b) => acc + b.count, 0);
+    const giftBonus = freeGiftFor ? 1 : 0;
+    const sumFlavor = (fid) => boxesToSubmit.reduce((acc, b) => acc + (b.counts[fid] || 0), 0) + giftBonus;
+    const totalCookies = boxesToSubmit.reduce((acc, b) => acc + b.count, 0) + (giftBonus * 4);
     const orderTotal = boxesToSubmit.reduce((acc, b) => acc + b.price, 0);
     const boxSizeLabel = boxesToSubmit.length === 1
       ? `${boxesToSubmit[0].name} (${boxesToSubmit[0].count})`
