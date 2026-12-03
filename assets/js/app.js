@@ -1,8 +1,8 @@
 (function () {
   // === CONFIGURATION ===
   const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzPGsUoaNLUWa5CfBZCYkUvWdJgRZTVBbs7E7HDETR8xUuJnkigCVRBsrp4B2qNvtx6/exec';
-  const VENMO_HANDLE = '@[YOUR_VENMO_HANDLE]';
-  const ZELLE_INFO = '[YOUR_ZELLE_PHONE_OR_EMAIL]';
+  const VENMO_HANDLE = '@Ellie-Schaumberger';
+  const ZELLE_INFO = '2017259006';
 
   // Emergency / manual overrides:
   const SITE_PAUSED = false;      // Set true to pause ordering and show DM @elsweetsnj message
@@ -375,7 +375,7 @@
               <div class="font-display font-bold text-sm text-[#4A2511]">${item.name} (${item.count}) — $${item.price}</div>
               <div class="text-[11px] text-[#6E3B23] mt-0.5">${breakdown}</div>
             </div>
-            <button type="button" data-remove-cart-idx="${idx}" class="text-xs font-bold text-[#E85D75] hover:text-[#4A2511] px-1.5 py-0.5" title="Remove box">✕</button>
+            <button type="button" data-remove-cart-idx="${idx}" class="w-6 h-6 rounded-full border border-[#4A2511] bg-[#FCF0EC] text-[#4A2511] hover:bg-[#E85D75] hover:text-white text-xs font-bold flex items-center justify-center shrink-0 transition" title="Remove box">✕</button>
           </div>
         `;
       }).join('');
