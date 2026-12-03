@@ -20,13 +20,13 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Announcement Bar -->
+  <!-- Top Announcement Bar (Dynamic by Eastern Time) -->
   <div class="bg-[#4A2511] text-[#FDF6EC] text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
     <span class="inline-flex items-center gap-2 flex-wrap justify-center">
-      <span>🍪 Baked fresh in Bergen County, NJ</span>
+      <span>🍪 <span id="top-banner-status">Holiday drop: orders open Fri Dec 4 at 6pm.</span></span>
       <span class="text-[#F9D5E5]">•</span>
       <a href="https://www.instagram.com/elsweetsnj/" target="_blank" rel="noopener noreferrer" class="underline decoration-[#E85D75] underline-offset-2 hover:text-[#F9D5E5] font-semibold">
-        Follow @elsweetsnj for weekly drop dates
+        @elsweetsnj
       </a>
     </span>
   </div>
@@ -34,7 +34,6 @@
   <!-- Sticky Header & Navigation -->
   <header class="sticky top-0 z-40 bg-[#FDF6EC]/95 backdrop-blur border-b-2 border-[#4A2511]">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Logo + Wordmark -->
       <button type="button" data-nav="about" class="flex items-center gap-3 text-left group focus:outline-none">
         <img src="assets/images/logo_monogram_e.png" alt="ELSweets monogram logo" class="w-12 h-12 object-contain shrink-0 transition-transform group-hover:scale-105" />
         <div>
@@ -47,7 +46,6 @@
         </div>
       </button>
 
-      <!-- Navigation Tabs -->
       <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap" aria-label="Main navigation">
         <button type="button" data-nav="about" class="tab-btn active px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-[#4A2511] transition">About</button>
         <button type="button" data-nav="menu" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-[#4A2511] bg-[#FDF6EC] hover:bg-[#F9D5E5] transition">Menu</button>
@@ -58,12 +56,10 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="flex-1">
 
     <!-- ==================== TAB 1: ABOUT / HOME ==================== -->
     <section id="tab-about" class="tab-panel">
-      <!-- Hero Banner -->
       <div class="gingham-bg border-b-2 border-[#4A2511]">
         <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 grid md:grid-cols-2 gap-8 items-center">
           <div class="space-y-5">
@@ -72,9 +68,14 @@
               <span class="text-[#E85D75]">✦</span>
               <span>Bergen County, NJ • Baked With Love</span>
             </div>
-            <h1 class="font-display text-4xl sm:text-5xl font-bold text-[#4A2511] leading-tight">
-              Your sweet tooth called.
-            </h1>
+            <div class="space-y-2">
+              <h1 class="font-display text-4xl sm:text-5xl font-bold text-[#4A2511] leading-tight">
+                Your sweet tooth called.
+              </h1>
+              <p id="hero-drop-status" class="text-sm sm:text-base font-bold text-[#E85D75]">
+                Holiday drop: orders open Fri Dec 4 at 6pm.
+              </p>
+            </div>
             <p class="text-base sm:text-lg text-[#6E3B23] font-medium max-w-xl">
               Small-batch, thick &amp; gooey homemade cookies baked fresh for every drop. Build your own custom box of 4, 6, 12, or 24 cookies.
             </p>
@@ -88,7 +89,7 @@
             </div>
           </div>
 
-          <!-- Hero Cookie Collage Card -->
+          <!-- Hero Cookie Collage -->
           <div class="bg-[#FDF6EC] scallop-border rounded-3xl p-4 sm:p-5">
             <div class="grid grid-cols-2 gap-3">
               <div class="rounded-2xl overflow-hidden border-2 border-[#4A2511] bg-[#FCF0EC]">
@@ -111,7 +112,7 @@
         </div>
       </div>
 
-      <!-- About the Business (Clean Labeled Owner Slots) -->
+      <!-- About the Business (Ellie's Real Story & Info) -->
       <div class="max-w-6xl mx-auto px-4 py-12 space-y-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -128,25 +129,29 @@
             <div class="inline-block bg-[#F9D5E5] border border-[#4A2511] rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider">
               Our Story
             </div>
-            <div class="editable-slot rounded-2xl p-4 space-y-2">
-              <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75]">[Owner Bio / Story Slot — Ready to Customize]</p>
-              <p class="text-sm sm:text-base text-[#4A2511] leading-relaxed">
-                Add your sister's story here—how ELSweets started, what inspired her brown-butter recipes, and what makes her Bergen County cookie drops special.
+            <div class="space-y-3 text-sm sm:text-base text-[#4A2511] leading-relaxed">
+              <p>
+                Hi, I'm Ellie! I'm the baker, taste tester, and creative mind behind ELSweets, a small home bakery based in Bergen County, NJ.
+              </p>
+              <p>
+                What started as a hobby and a love for experimenting in the kitchen has grown into something I'm excited to share with others. I've always loved the process of baking, trying new flavor combinations, perfecting recipes, and sharing the finished product with the people around me.
+              </p>
+              <p>
+                ELSweets is all about homemade, small-batch cookies that are thoughtfully made, full of flavor, and just as fun to give as they are to receive. Whether you're celebrating something special, sharing with friends, or simply satisfying your own sweet tooth, there's always a reason for a little something sweet.
               </p>
             </div>
-            <div class="grid sm:grid-cols-2 gap-4 pt-1">
-              <div class="editable-slot rounded-2xl p-4">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75] mb-1">[Pickup Town / Area]</p>
-                <p class="text-sm text-[#4A2511]">Bergen County, NJ — exact pickup address sent upon order confirmation.</p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-[#FDF6EC] border-2 border-[#4A2511] rounded-2xl p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75] mb-1">Pickup Area</p>
+                <p class="text-sm text-[#4A2511]">Bergen County, NJ — exact address sent when your order is confirmed.</p>
               </div>
-              <div class="editable-slot rounded-2xl p-4">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75] mb-1">[Drop Schedule / Hours]</p>
-                <p class="text-sm text-[#4A2511]">Add weekly order-close &amp; pickup schedule here (e.g., orders close Thursday for weekend pickup).</p>
+              <div class="bg-[#FDF6EC] border-2 border-[#4A2511] rounded-2xl p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75] mb-1">Drop Schedule</p>
+                <p class="text-sm text-[#4A2511]">I do limited drops about once a month, so follow me on social media to make sure you hear about the next one! Each drop has an order deadline and set pickup times, posted on Instagram and here. Follow me <a href="https://www.instagram.com/elsweetsnj/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#E85D75]">@elsweetsnj</a>.</p>
               </div>
             </div>
           </div>
 
-          <!-- Instagram Promo Card -->
           <div class="bg-[#4A2511] text-[#FDF6EC] rounded-3xl p-6 border-2 border-[#4A2511] shadow-[0_4px_0_#E85D75] flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <span class="inline-block bg-[#E85D75] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -167,8 +172,66 @@
 
     <!-- ==================== TAB 2: MENU ==================== -->
     <section id="tab-menu" class="tab-panel hidden">
-      <div class="max-w-6xl mx-auto px-4 py-10 space-y-12">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
+      <div class="max-w-6xl mx-auto px-4 py-10 space-y-10">
+
+        <!-- New: Holiday Drop Schedule Section -->
+        <div class="bg-white scallop-border rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#E85D75]">December Drop</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#4A2511]">Holiday Drop Schedule</h2>
+            </div>
+            <span id="menu-drop-pill" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#FCF0EC] border-2 border-[#4A2511] text-[#4A2511]">
+              Two Pickup Rounds
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b-2 border-[#4A2511] text-[#4A2511]">
+                  <th class="py-2.5 pr-4 font-display"></th>
+                  <th class="py-2.5 px-4 font-display">Round 1</th>
+                  <th class="py-2.5 pl-4 font-display">Round 2</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#4A2511]/15 text-[#6E3B23]">
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-[#4A2511]">Orders open</td>
+                  <td class="py-3 px-4">Fri Dec 4, 6pm</td>
+                  <td class="py-3 pl-4">Fri Dec 4, 6pm</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-[#4A2511]">Orders close</td>
+                  <td class="py-3 px-4 font-bold text-[#4A2511]">Fri Dec 11, 8pm</td>
+                  <td class="py-3 pl-4 font-bold text-[#4A2511]">Thu Dec 17, 8pm</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-[#4A2511]">Pickup</td>
+                  <td class="py-3 px-4">Fri Dec 18, 5–6:30pm or 6:30–8pm · Sat Dec 19, 9–11am or 11am–1pm</td>
+                  <td class="py-3 pl-4">Wed Dec 23, 10am–12pm, 12–2pm, 2–4pm or 4–6pm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- New: Promo Section ("ELSweets Give a Little Sweetness") -->
+        <div id="promo-banner-card" class="bg-[#4A2511] text-[#FDF6EC] rounded-3xl p-6 sm:p-8 border-2 border-[#4A2511] shadow-[0_4px_0_#E85D75] flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <span id="promo-badge" class="inline-block bg-[#E85D75] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              Holiday Promo
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold">ELSweets Give a Little Sweetness</h3>
+            <p id="promo-copy" class="text-sm sm:text-base text-[#F9D5E5] leading-relaxed">
+              Order a Regular (12) or Party (24) box and get a free Sampler (4 cookies, one of each flavor) to gift to someone special. One per order, while they last. Tell me who it's for when you order and I'll add a gift tag!
+            </p>
+          </div>
+          <button type="button" data-nav="order" class="bg-[#FDF6EC] text-[#4A2511] hover:bg-[#F9D5E5] font-display font-bold px-6 py-3 rounded-full border-2 border-[#FDF6EC] shrink-0 transition">
+            Build Your Box →
+          </button>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto space-y-2 pt-2">
           <p class="text-xs font-bold uppercase tracking-widest text-[#E85D75]">✦ The Sweet Lineup ✦</p>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#4A2511]">Cookie Flavors</h2>
           <p class="text-sm sm:text-base text-[#6E3B23]">
@@ -243,7 +306,7 @@
                   <span class="font-display text-xl font-bold text-[#E85D75]">$16</span>
                 </div>
                 <p class="text-xs font-bold text-[#6E3B23] mt-1">4 Cookies</p>
-                <p class="text-xs text-[#6E3B23] mt-2">Includes 1 of each signature flavor—perfect for first-timers.</p>
+                <p class="text-xs text-[#6E3B23] mt-2">Includes 1 of each signature flavor—also the free gift box in our <em>Give a Little Sweetness</em> promo!</p>
               </div>
               <button type="button" data-select-box="sampler" class="btn-choco w-full py-2 rounded-full text-xs font-bold">Order Sampler</button>
             </div>
@@ -268,7 +331,7 @@
                   <span class="font-display text-xl font-bold text-[#E85D75]">$45</span>
                 </div>
                 <p class="text-xs font-bold text-[#6E3B23] mt-1">12 Cookies</p>
-                <p class="text-xs text-[#6E3B23] mt-2">A full dozen—mix &amp; match how many of each you want.</p>
+                <p class="text-xs text-[#6E3B23] mt-2">A full dozen—mix &amp; match how many of each you want. Qualifies for a free gift Sampler!</p>
               </div>
               <button type="button" data-select-box="regular" class="btn-choco w-full py-2 rounded-full text-xs font-bold">Order Regular Box</button>
             </div>
@@ -280,7 +343,7 @@
                   <span class="font-display text-xl font-bold text-[#E85D75]">$88</span>
                 </div>
                 <p class="text-xs font-bold text-[#6E3B23] mt-1">24 Cookies</p>
-                <p class="text-xs text-[#6E3B23] mt-2">Two dozen custom-picked cookies for gatherings &amp; events.</p>
+                <p class="text-xs text-[#6E3B23] mt-2">Two dozen custom-picked cookies for gatherings &amp; events. Qualifies for a free gift Sampler!</p>
               </div>
               <button type="button" data-select-box="party" class="btn-choco w-full py-2 rounded-full text-xs font-bold">Order Party Box</button>
             </div>
@@ -292,24 +355,32 @@
     <!-- ==================== TAB 3: ORDER NOW ==================== -->
     <section id="tab-order" class="tab-panel hidden">
       <div class="max-w-6xl mx-auto px-4 py-10 space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-[#E85D75]">Custom Box Builder</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#4A2511]">Order Your Cookies</h2>
-          </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#E85D75]">Custom Box Builder</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#4A2511]">Order Your Cookies</h2>
         </div>
 
-        <!-- Dynamic Drop Event Banner -->
+        <!-- Dynamic Drop Status Banner -->
         <div id="drop-event-banner" class="bg-[#FCF0EC] scallop-border-sm rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"></div>
 
+        <!-- Closed / Paused Notice (shown automatically when orders are closed or paused) -->
+        <div id="orders-closed-panel" class="hidden bg-white scallop-border rounded-3xl p-8 text-center space-y-4 max-w-2xl mx-auto">
+          <div class="text-3xl">🍪</div>
+          <h3 id="orders-closed-title" class="font-display text-2xl sm:text-3xl font-bold text-[#4A2511]"></h3>
+          <p id="orders-closed-sub" class="text-sm text-[#6E3B23]"></p>
+          <a href="https://www.instagram.com/elsweetsnj/" target="_blank" rel="noopener noreferrer" class="btn-choco inline-block px-6 py-3 rounded-full font-display font-bold text-sm">
+            Follow @elsweetsnj →
+          </a>
+        </div>
+
         <div id="order-builder-view" class="grid lg:grid-cols-3 gap-8 items-start">
-          <!-- Left 2 Columns: Builder Steps -->
+          <!-- Left 2 Columns: Builder & Google-Form-Aligned Checkout -->
           <div class="lg:col-span-2 space-y-6">
 
-            <!-- Step 1: Box Size -->
+            <!-- 1. Pick a box -->
             <div class="bg-white scallop-border rounded-3xl p-6 space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="font-display text-xl font-bold">1. Choose Your Box Size</h3>
+                <h3 class="font-display text-xl font-bold">1. Pick a Box *</h3>
                 <span class="text-xs font-bold text-[#6E3B23]" id="box-rule-note">Mix &amp; match any flavors</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="box-options-grid">
@@ -336,115 +407,205 @@
               </div>
             </div>
 
-            <!-- Step 2: Flavor Selection -->
+            <!-- 2. Pick flavors + 3. Add another box (max 3) -->
             <div class="bg-white scallop-border rounded-3xl p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="font-display text-xl font-bold">2. Pick Your Flavors</h3>
+                <h3 class="font-display text-xl font-bold">2. Pick Flavors *</h3>
                 <div class="flex items-center gap-2">
                   <span id="box-progress-label" class="text-xs font-bold px-3 py-1 rounded-full border border-[#4A2511] bg-[#FCF0EC]">0 / 12 selected</span>
                   <button type="button" id="clear-flavors-btn" class="text-xs font-bold underline text-[#6E3B23] hover:text-[#E85D75]">Reset</button>
                 </div>
               </div>
 
-              <!-- Progress Bar -->
               <div class="w-full h-3 bg-[#FCF0EC] rounded-full border border-[#4A2511] overflow-hidden">
                 <div id="box-progress-bar" class="h-full bg-[#E85D75] transition-all duration-200" style="width: 0%;"></div>
               </div>
 
-              <div id="flavor-counters-list" class="grid sm:grid-cols-2 gap-4 pt-1">
-                <!-- Rendered by JS -->
-              </div>
+              <div id="flavor-counters-list" class="grid sm:grid-cols-2 gap-4 pt-1"></div>
 
-              <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#4A2511]/15">
-                <p class="text-xs text-[#6E3B23]">Want more than one box? Add this box to your order and build another.</p>
+              <div id="add-box-row" class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#4A2511]/15">
+                <p id="add-box-hint" class="text-xs text-[#6E3B23]">Add another box? (Up to 3 boxes per order.)</p>
                 <button type="button" id="add-box-to-cart-btn" class="btn-pink px-5 py-2.5 rounded-full font-display font-bold text-sm disabled:opacity-45 disabled:cursor-not-allowed">
                   + Add Box to Order ($45)
                 </button>
               </div>
             </div>
 
-            <!-- Step 3: Contact & Payment -->
-            <form id="order-form" class="bg-white scallop-border rounded-3xl p-6 space-y-5">
-              <h3 class="font-display text-xl font-bold">3. Contact &amp; Payment Info</h3>
-              <div class="grid sm:grid-cols-3 gap-4">
-                <div>
-                  <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Name *</label>
-                  <input id="cust-name" type="text" required placeholder="e.g., Maya Patel" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
-                </div>
-                <div>
-                  <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Phone Number *</label>
-                  <input id="cust-phone" type="tel" required placeholder="e.g., (201) 555-0192" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
-                </div>
-                <div>
-                  <label for="cust-email" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Email Address *</label>
-                  <input id="cust-email" type="email" required placeholder="e.g., maya@email.com" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+            <!-- Steps 4–10: Order Request Form -->
+            <form id="order-form" class="bg-white scallop-border rounded-3xl p-6 space-y-6">
+
+              <!-- 4. Pickup time -->
+              <div class="space-y-2">
+                <label for="pickup-window" class="block font-display text-lg font-bold text-[#4A2511]">3. Pickup Time *</label>
+                <select id="pickup-window" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]">
+                  <!-- Populated dynamically by JS based on Round 1 / Round 2 schedule -->
+                </select>
+                <div id="custom-pickup-wrap" class="hidden pt-1">
+                  <label for="custom-pickup-text" class="block text-xs font-bold text-[#6E3B23] mb-1">Tell me what works and I'll do my best. *</label>
+                  <input id="custom-pickup-text" type="text" placeholder="e.g., Sat Dec 19 after 3pm" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
                 </div>
               </div>
 
+              <!-- 5. Free gift Sampler (shown only when Regular or Party box is in order & promo not sold out) -->
+              <div id="free-gift-section" class="hidden bg-[#FCF0EC] border-2 border-[#E85D75] rounded-2xl p-4 space-y-2">
+                <label for="free-gift-for" class="block text-sm font-bold text-[#4A2511]">
+                  4. You've earned a free sampler pack to gift to someone else this holiday season! I'd love to personalize it, so please tell me who it's for:
+                </label>
+                <input id="free-gift-for" type="text" placeholder="Recipient's name (optional)" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                <p class="text-xs italic text-[#6E3B23]">
+                  ELSweets Give a Little Sweetness: Order a Regular (12) or Party (24) box and get a free Sampler (4 cookies, one of each flavor) to gift to someone special. One per order, while they last.
+                </p>
+              </div>
+
+              <!-- 6. Anything else? -->
               <div>
-                <span class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-2">Payment Method *</span>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer hover:bg-[#FCF0EC]">
-                    <input type="radio" name="paymentMethod" value="Venmo" checked class="accent-[#E85D75] w-4 h-4" />
-                    <span class="text-sm font-bold">Venmo</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer hover:bg-[#FCF0EC]">
-                    <input type="radio" name="paymentMethod" value="Zelle" class="accent-[#E85D75] w-4 h-4" />
-                    <span class="text-sm font-bold">Zelle</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer hover:bg-[#FCF0EC]">
-                    <input type="radio" name="paymentMethod" value="Cash at pickup" class="accent-[#E85D75] w-4 h-4" />
-                    <span class="text-sm font-bold">Cash at pickup</span>
-                  </label>
+                <label for="cust-notes" class="block font-display text-lg font-bold text-[#4A2511] mb-1">Anything else? (Optional)</label>
+                <textarea id="cust-notes" rows="2" placeholder="Gift notes or questions. Cookies are made in a home kitchen and can't be adapted for allergies." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]"></textarea>
+              </div>
+
+              <!-- 7. About you -->
+              <div class="space-y-4 pt-2 border-t border-[#4A2511]/15">
+                <h3 class="font-display text-lg font-bold text-[#4A2511]">About You</h3>
+                <div class="grid sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Full Name *</label>
+                    <input id="cust-name" type="text" required placeholder="e.g., Maya Patel" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                  </div>
+                  <div>
+                    <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Phone (xxx-xxx-xxxx) *</label>
+                    <input id="cust-phone" type="tel" required pattern="\d{3}-\d{3}-\d{4}" maxlength="12" placeholder="201-555-0192" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                  </div>
+                  <div>
+                    <label for="cust-email" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Email Address *</label>
+                    <input id="cust-email" type="email" required placeholder="maya@email.com" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-2">Best way to reach you *</span>
+                    <div class="flex flex-wrap gap-3">
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer text-xs font-bold">
+                        <input type="radio" name="bestContact" value="Text" checked class="accent-[#E85D75]" />
+                        <span>Text</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer text-xs font-bold">
+                        <input type="radio" name="bestContact" value="Email" class="accent-[#E85D75]" />
+                        <span>Email</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer text-xs font-bold">
+                        <input type="radio" name="bestContact" value="Instagram DM" class="accent-[#E85D75]" />
+                        <span>Instagram DM</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="cust-ig" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Instagram Handle (Optional)</label>
+                    <input id="cust-ig" type="text" placeholder="@yourhandle" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]" />
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-2">Payment Method *</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer hover:bg-[#FCF0EC]">
+                      <input type="radio" name="paymentMethod" value="Venmo" checked class="accent-[#E85D75] w-4 h-4" />
+                      <span class="text-sm font-bold">Venmo</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer hover:bg-[#FCF0EC]">
+                      <input type="radio" name="paymentMethod" value="Zelle" class="accent-[#E85D75] w-4 h-4" />
+                      <span class="text-sm font-bold">Zelle</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] cursor-pointer hover:bg-[#FCF0EC]">
+                      <input type="radio" name="paymentMethod" value="Cash at pickup" class="accent-[#E85D75] w-4 h-4" />
+                      <span class="text-sm font-bold">Cash at pickup</span>
+                    </label>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <label for="cust-notes" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Order Notes / Preferred Pickup Window (Optional)</label>
-                <textarea id="cust-notes" rows="2" placeholder="Any allergies, gift note, or pickup timing notes..." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none focus:ring-2 focus:ring-[#E85D75]"></textarea>
+              <!-- 8. How did you hear about ELSweets? (Optional) -->
+              <div class="space-y-2 pt-2 border-t border-[#4A2511]/15">
+                <label for="referral-source" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23]">How did you hear about ELSweets? (Optional)</label>
+                <select id="referral-source" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none">
+                  <option value="">Select an option...</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="A friend or family member">A friend or family member</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div id="referral-other-wrap" class="hidden pt-1">
+                  <input id="referral-other-text" type="text" placeholder="Please specify..." class="w-full px-3.5 py-2 rounded-xl border-2 border-[#4A2511] bg-[#FDF6EC] text-sm focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- 9. Three required checkboxes -->
+              <div class="space-y-4 pt-2 border-t border-[#4A2511]/15">
+                <div class="bg-[#FDF6EC] rounded-2xl p-4 border border-[#4A2511]/25 space-y-2">
+                  <p class="text-xs text-[#6E3B23] leading-relaxed">
+                    <strong>Allergen Notice:</strong> Made in a home kitchen that has not been inspected by the Department of Health. Our cookies contain wheat, eggs and milk. Kinder Bueno cookies contain hazelnuts, and Brown Butter Biscoff Cookie Butter and Cookies &amp; Cream contain soy. All cookies are made on shared equipment and may contain traces of nuts.
+                  </p>
+                  <label class="flex items-start gap-2.5 text-xs font-bold text-[#4A2511] cursor-pointer">
+                    <input id="agree-allergen" type="checkbox" required class="mt-0.5 accent-[#E85D75] w-4 h-4 shrink-0" />
+                    <span>I understand *</span>
+                  </label>
+                </div>
+
+                <label class="flex items-start gap-2.5 text-xs font-bold text-[#4A2511] cursor-pointer px-1">
+                  <input id="agree-confirm" type="checkbox" required class="mt-0.5 accent-[#E85D75] w-4 h-4 shrink-0" />
+                  <span>I understand my order isn't confirmed until I hear back from ELSweets *</span>
+                </label>
+
+                <div class="bg-[#FDF6EC] rounded-2xl p-4 border border-[#4A2511]/25 space-y-2">
+                  <p class="text-xs text-[#6E3B23] leading-relaxed">
+                    <strong>Changes &amp; Cancellations Policy:</strong> Orders can be changed or cancelled until you pay. Once paid, orders are final. If you can't make your pickup window, message me and I'll do my best to work something out.
+                  </p>
+                  <label class="flex items-start gap-2.5 text-xs font-bold text-[#4A2511] cursor-pointer">
+                    <input id="agree-policy" type="checkbox" required class="mt-0.5 accent-[#E85D75] w-4 h-4 shrink-0" />
+                    <span>I agree *</span>
+                  </label>
+                </div>
               </div>
 
               <div id="order-form-error" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-300 rounded-xl p-3"></div>
 
+              <!-- 10. Submit button -->
               <button type="submit" id="submit-order-btn" class="btn-choco w-full py-3.5 rounded-full font-display font-bold text-base">
-                Submit Order ($45)
+                Send my order request
               </button>
             </form>
           </div>
 
-          <!-- Right Column: Live Summary + Confirmation + Session Log -->
+          <!-- Right Column: Live Order Cart Summary -->
           <div class="space-y-6">
             <div class="bg-[#FDF6EC] scallop-border rounded-3xl p-6 space-y-4 sticky top-24">
               <div class="flex items-center justify-between border-b-2 border-[#4A2511] pb-3">
                 <h3 class="font-display text-xl font-bold">Your Order</h3>
                 <span id="summary-price-badge" class="font-display text-xl font-bold text-[#E85D75]">$0</span>
               </div>
-              <div id="cart-items-list" class="space-y-2.5 text-sm">
-                <!-- Populated by JS -->
+              <div id="cart-items-list" class="space-y-2.5 text-sm"></div>
+              <div id="free-gift-summary-pill" class="hidden bg-[#FCF0EC] border border-[#E85D75] rounded-xl p-2.5 text-xs font-bold text-[#4A2511]">
+                🎁 + Free Gift Sampler (4 cookies) included!
               </div>
-              <div class="text-xs space-y-1.5 bg-white/70 rounded-2xl p-3 border border-[#4A2511]/20" id="live-box-summary">
-                <!-- Current box in builder -->
-              </div>
+              <div class="text-xs space-y-1.5 bg-white/70 rounded-2xl p-3 border border-[#4A2511]/20" id="live-box-summary"></div>
               <div class="pt-3 border-t border-[#4A2511]/20 text-xs text-[#6E3B23] space-y-1">
                 <p><strong>Payment:</strong> <span id="summary-payment">Venmo</span></p>
-                <p><strong>Pickup:</strong> Bergen County, NJ (details sent via your phone/email)</p>
+                <p><strong>Pickup:</strong> Bergen County, NJ (confirmed within 24 hrs)</p>
               </div>
-
-
             </div>
-
-
           </div>
         </div>
 
-        <!-- Dedicated Full Order Summary Page (shown after submit) -->
+        <!-- Dedicated Full Order Request Summary View -->
         <div id="order-summary-view" class="hidden max-w-2xl mx-auto bg-white scallop-border rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#4A2511] pb-4">
             <div>
               <span class="inline-block bg-[#FCF0EC] border border-[#4A2511] text-[#E85D75] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                Order Confirmed!
+                Order Request Received
               </span>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#4A2511] mt-2">Thank you for your order!</h3>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#4A2511] mt-2">
+                Sweet! Thank you! I'll reach out within 24 hours to confirm your order and total.
+              </h3>
             </div>
             <div class="text-right">
               <div id="conf-order-id" class="font-mono font-bold text-base text-[#4A2511]"></div>
@@ -466,20 +627,27 @@
               <div id="conf-cust-email" class="font-bold text-[#4A2511] break-all"></div>
             </div>
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Payment Method</div>
-              <div id="conf-payment" class="font-bold text-[#4A2511]"></div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Best Way to Reach You</div>
+              <div id="conf-best-contact" class="font-bold text-[#4A2511]"></div>
             </div>
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Pickup</div>
-              <div class="font-semibold text-[#4A2511]">Bergen County, NJ (details sent shortly)</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Requested Pickup Window</div>
+              <div id="conf-pickup-window" class="font-bold text-[#4A2511]"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E3B23]">Payment Method</div>
+              <div id="conf-payment" class="font-bold text-[#4A2511]"></div>
             </div>
           </div>
 
           <div class="space-y-3">
-            <h4 class="font-display font-bold text-lg text-[#4A2511]">Order Details</h4>
+            <h4 class="font-display font-bold text-lg text-[#4A2511]">Order Request Details</h4>
             <div id="conf-boxes-list" class="space-y-2.5 text-sm"></div>
+            <div id="conf-gift-wrap" class="hidden text-xs bg-[#FCF0EC] rounded-xl p-3 border border-[#E85D75]">
+              <strong>🎁 Free Gift Sampler For:</strong> <span id="conf-gift-for"></span>
+            </div>
             <div class="flex items-center justify-between border-t-2 border-[#4A2511] pt-3 font-display font-bold text-lg">
-              <span>Total (<span id="conf-total-cookies">0</span> cookies)</span>
+              <span>Estimated Total (<span id="conf-total-cookies">0</span> cookies)</span>
               <span id="conf-order-total" class="text-[#E85D75]">$0</span>
             </div>
             <div id="conf-notes-wrap" class="hidden text-xs bg-[#FCF0EC] rounded-xl p-3 border border-[#4A2511]/25">
@@ -510,42 +678,16 @@
           <p class="text-xs font-bold uppercase tracking-widest text-[#E85D75]">Sweet Words</p>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#4A2511]">Customer Reviews</h2>
           <p class="text-sm text-[#6E3B23]">
-            Featured love from our cookie drops, plus a spot for new customers to share their favorite flavor.
+            Tried our cookies? Share your favorite flavor below!
           </p>
         </div>
 
-        <!-- Featured Owner Slots -->
-        <div class="space-y-3">
-          <h3 class="font-display text-lg font-bold text-[#4A2511]">Featured Reviews</h3>
-          <div class="grid md:grid-cols-3 gap-5">
-            <div class="editable-slot rounded-3xl p-5 space-y-2">
-              <div class="text-[#E85D75] text-sm font-bold">★★★★★</div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75]">[Featured Review Slot 1]</p>
-              <p class="text-sm text-[#4A2511] italic">"Paste a real customer quote from your @elsweetsnj Instagram highlights or DMs here."</p>
-              <p class="text-xs font-bold text-[#6E3B23] pt-1">— [Customer Name / Handle]</p>
-            </div>
-            <div class="editable-slot rounded-3xl p-5 space-y-2">
-              <div class="text-[#E85D75] text-sm font-bold">★★★★★</div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75]">[Featured Review Slot 2]</p>
-              <p class="text-sm text-[#4A2511] italic">"Paste a second real customer review here—great for highlighting a favorite flavor or party box!"</p>
-              <p class="text-xs font-bold text-[#6E3B23] pt-1">— [Customer Name / Handle]</p>
-            </div>
-            <div class="editable-slot rounded-3xl p-5 space-y-2">
-              <div class="text-[#E85D75] text-sm font-bold">★★★★★</div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#E85D75]">[Featured Review Slot 3]</p>
-              <p class="text-sm text-[#4A2511] italic">"Paste a third real customer review here."</p>
-              <p class="text-xs font-bold text-[#6E3B23] pt-1">— [Customer Name / Handle]</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Customer-Submitted Reviews + Leave a Review Form -->
         <div class="grid lg:grid-cols-5 gap-8 items-start">
-          <form id="review-form" name="reviews" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lg:col-span-2 bg-white scallop-border rounded-3xl p-6 space-y-4">
+          <form id="review-form" name="reviews" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lg:col-span-2 bg-white scallop-border rounded-3xl p-6 space-y-4 mx-auto w-full">
             <input type="hidden" name="form-name" value="reviews" />
             <input type="hidden" name="rating" id="rev-rating-input" value="5" />
-            <p class="hidden">
-              <label>Don't fill this out: <input name="bot-field" /></label>
+            <p style="display:none;" aria-hidden="true">
+              <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
             </p>
             <h3 class="font-display text-xl font-bold">Leave a Review</h3>
             <div>
@@ -581,11 +723,10 @@
             </button>
           </form>
 
-          <div class="lg:col-span-3 space-y-4">
+          <!-- Hidden until there is at least 1 real review -->
+          <div id="recent-reviews-section" class="hidden lg:col-span-3 space-y-4">
             <h3 class="font-display text-xl font-bold">Recent Customer Reviews</h3>
-            <div id="customer-reviews-list" class="space-y-4">
-              <!-- Populated by JS -->
-            </div>
+            <div id="customer-reviews-list" class="space-y-4"></div>
           </div>
         </div>
       </div>
@@ -601,27 +742,39 @@
 
         <div class="space-y-4">
           <div class="bg-white scallop-border-sm rounded-2xl p-5">
-            <h3 class="font-display font-bold text-lg text-[#4A2511]">How do orders &amp; pickup work?</h3>
+            <h3 class="font-display font-bold text-lg text-[#4A2511]">How do orders work?</h3>
             <p class="text-sm text-[#6E3B23] mt-1">
-              ELSweets bakes in small-batch drops in Bergen County, NJ. Once you submit your box order, we'll reach out via your phone number or email with exact pickup details and timing. Follow <a href="https://www.instagram.com/elsweetsnj/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#E85D75]">@elsweetsnj</a> for each drop's order-close deadline.
+              Pick your box and flavors, choose a pickup time and send your order. It's a request until I text or email you to confirm, within 24 hours.
+            </p>
+          </div>
+          <div class="bg-white scallop-border-sm rounded-2xl p-5">
+            <h3 class="font-display font-bold text-lg text-[#4A2511]">Changes and cancellations</h3>
+            <p class="text-sm text-[#6E3B23] mt-1">
+              Orders can be changed or cancelled until you pay. Once paid, orders are final. If you can't make your pickup window, message me and I'll do my best to work something out.
+            </p>
+          </div>
+          <div class="bg-white scallop-border-sm rounded-2xl p-5">
+            <h3 class="font-display font-bold text-lg text-[#4A2511]">Is there a maximum order size?</h3>
+            <p class="text-sm text-[#6E3B23] mt-1">
+              Up to 3 boxes per order.
             </p>
           </div>
           <div class="bg-white scallop-border-sm rounded-2xl p-5">
             <h3 class="font-display font-bold text-lg text-[#4A2511]">What payment methods are accepted?</h3>
             <p class="text-sm text-[#6E3B23] mt-1">
-              We accept <strong>Venmo</strong>, <strong>Zelle</strong>, and <strong>Cash at pickup</strong>. Payment handles and confirmation instructions are sent right after you place your order.
+              We accept <strong>Venmo</strong>, <strong>Zelle</strong>, and <strong>Cash at pickup</strong>. Payment instructions are shared once your order is confirmed.
             </p>
           </div>
           <div class="bg-white scallop-border-sm rounded-2xl p-5">
             <h3 class="font-display font-bold text-lg text-[#4A2511]">How should I store and reheat my cookies?</h3>
             <p class="text-sm text-[#6E3B23] mt-1">
-              Keep cookies in an airtight container at room temperature for up to 4 days, or freeze for up to 2 months. For that fresh-from-the-oven gooey center, warm in the microwave for 10–15 seconds or in a 300°F oven for 3–4 minutes.
+              Keep cookies in an airtight container at room temperature or refrigerator for up to 4 days. For that fresh-from-the-oven texture, warm in the oven at 350°F for 2–3 minutes.
             </p>
           </div>
           <div class="bg-white scallop-border-sm rounded-2xl p-5">
             <h3 class="font-display font-bold text-lg text-[#4A2511]">Allergen Notice</h3>
             <p class="text-sm text-[#6E3B23] mt-1">
-              All cookies contain wheat, dairy, eggs, and soy. The <strong>Kinder Bueno</strong> flavor contains hazelnuts. Everything is baked in a home kitchen that handles tree nuts, peanuts, dairy, and wheat.
+              Made in a home kitchen that has not been inspected by the Department of Health. Our cookies contain wheat, eggs and milk. Kinder Bueno cookies contain hazelnuts, and Brown Butter Biscoff Cookie Butter and Cookies &amp; Cream contain soy. All cookies are made on shared equipment and may contain traces of nuts.
             </p>
           </div>
         </div>
@@ -630,7 +783,6 @@
 
   </main>
 
-  <!-- Footer -->
   <footer class="bg-[#4A2511] text-[#FDF6EC] border-t-2 border-[#4A2511] mt-12">
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
@@ -644,59 +796,6 @@
     </div>
   </footer>
 
-  <!-- Owner Setup Modal (Google Apps Script Auto-Sync) -->
-  <div id="owner-setup-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-[#FDF6EC] scallop-border rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
-      <div class="flex items-center justify-between border-b-2 border-[#4A2511] pb-3">
-        <h3 class="font-display text-xl font-bold">Owner Setup: Auto-Sync to Google Sheets</h3>
-        <button type="button" id="close-owner-setup-btn" class="text-lg font-bold px-2 py-0.5 rounded-lg hover:bg-[#F9D5E5]">✕</button>
-      </div>
-      <p class="text-xs sm:text-sm text-[#6E3B23]">
-        CSV downloads work right out of the box. If you also want new website orders to appear automatically in your <strong>ELSweets - Orders, Inventory &amp; Financials Tracker</strong> Google Sheet:
-      </p>
-      <ol class="text-xs sm:text-sm text-[#4A2511] list-decimal pl-5 space-y-1.5">
-        <li>Open your Google Sheet → click <strong>Extensions → Apps Script</strong>.</li>
-        <li>Paste the script below, save, then click <strong>Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
-        <li>Copy the Web App URL and paste it below.</li>
-      </ol>
-      <div class="relative">
-        <pre id="apps-script-code" class="bg-[#4A2511] text-[#FDF6EC] text-[11px] p-3.5 rounded-2xl overflow-x-auto leading-relaxed">function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName("Orders");
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    data.orderId,
-    data.timestamp,
-    data.customerName,
-    data.contact,
-    data.boxSize,
-    data.bbChocChip,
-    data.cookiesCream,
-    data.kinderBueno,
-    data.biscoff,
-    data.totalCookies,
-    data.orderTotal,
-    data.paymentMethod,
-    "No",
-    "No",
-    data.notes
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-        <button type="button" id="copy-script-btn" class="mt-2 btn-pink px-3 py-1.5 rounded-full text-xs font-bold">Copy Apps Script</button>
-      </div>
-      <div class="space-y-2 pt-2 border-t border-[#4A2511]/20">
-        <label for="webhook-url-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23]">Google Apps Script Web App URL (Optional)</label>
-        <div class="flex gap-2">
-          <input id="webhook-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border-2 border-[#4A2511] bg-white text-xs focus:outline-none" />
-          <button type="button" id="save-webhook-btn" class="btn-choco px-4 py-2 rounded-full text-xs font-bold">Save URL</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#4A2511] text-[#FDF6EC] border-2 border-[#E85D75] px-4 py-2.5 rounded-full text-xs font-bold shadow-lg"></div>
 
   <script src="assets/js/app.js"></script>
