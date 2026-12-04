@@ -206,9 +206,23 @@
                   <td class="py-3 pl-4 font-bold text-[#4A2511]">Thu Dec 17, 8pm</td>
                 </tr>
                 <tr>
-                  <td class="py-3 pr-4 font-bold text-[#4A2511]">Pickup</td>
-                  <td class="py-3 px-4">Fri Dec 18, 5–6:30pm or 6:30–8pm · Sat Dec 19, 9–11am or 11am–1pm</td>
-                  <td class="py-3 pl-4">Wed Dec 23, 10am–12pm, 12–2pm, 2–4pm or 4–6pm</td>
+                  <td class="py-3 pr-4 font-bold text-[#4A2511] align-top">Pickup</td>
+                  <td class="py-3 px-4 align-top">
+                    <div class="space-y-1 whitespace-nowrap">
+                      <div>Fri Dec 18, 5–6:30pm</div>
+                      <div>Fri Dec 18, 6:30–8pm</div>
+                      <div>Sat Dec 19, 9–11am</div>
+                      <div>Sat Dec 19, 11am–1pm</div>
+                    </div>
+                  </td>
+                  <td class="py-3 pl-4 align-top">
+                    <div class="space-y-1 whitespace-nowrap">
+                      <div>Wed Dec 23, 10am–12pm</div>
+                      <div>Wed Dec 23, 12–2pm</div>
+                      <div>Wed Dec 23, 2–4pm</div>
+                      <div>Wed Dec 23, 4–6pm</div>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -221,10 +235,11 @@
             <span id="promo-badge" class="inline-block bg-[#E85D75] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
               Holiday Promo
             </span>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold">ELSweets Give a Little Sweetness</h3>
-            <p id="promo-copy" class="text-sm sm:text-base text-[#F9D5E5] leading-relaxed">
-              Order a Regular (12) or Party (24) box and get a free Sampler (4 cookies, one of each flavor) to gift to someone special. One per order, while they last. Tell me who it's for when you order and I'll add a gift tag!
-            </p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold">ELSweets Give a Little Sweetness!</h3>
+            <div id="promo-copy" class="text-sm sm:text-base text-[#F9D5E5] leading-relaxed space-y-2">
+              <p>Order a Regular (12) or Party (24) box and get a free Sampler (4 cookies, one of each flavor) to gift to someone special. One per order, while they last.</p>
+              <p class="font-semibold text-[#FDF6EC]">Tell me who it's for when you order and I'll add a gift tag!</p>
+            </div>
           </div>
           <button type="button" data-nav="order" class="bg-[#FDF6EC] text-[#4A2511] hover:bg-[#F9D5E5] font-display font-bold px-6 py-3 rounded-full border-2 border-[#FDF6EC] shrink-0 transition">
             Build Your Box →
@@ -683,12 +698,7 @@
         </div>
 
         <div class="grid lg:grid-cols-5 gap-8 items-start">
-          <form id="review-form" name="reviews" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lg:col-span-2 bg-white scallop-border rounded-3xl p-6 space-y-4 mx-auto w-full">
-            <input type="hidden" name="form-name" value="reviews" />
-            <input type="hidden" name="rating" id="rev-rating-input" value="5" />
-            <p style="display:none;" aria-hidden="true">
-              <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-            </p>
+          <form id="review-form" class="lg:col-span-2 bg-white scallop-border rounded-3xl p-6 space-y-4 mx-auto w-full">
             <h3 class="font-display text-xl font-bold">Leave a Review</h3>
             <div>
               <label for="rev-name" class="block text-xs font-bold uppercase tracking-wider text-[#6E3B23] mb-1">Your Name *</label>
