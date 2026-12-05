@@ -252,8 +252,7 @@
 
   function hasQualifyingGiftBox() {
     const inCart = state.cart.some((b) => b.boxId === 'regular' || b.boxId === 'party');
-    const currentFull = totalSelected() === BOXES[state.boxId].count && (state.boxId === 'regular' || state.boxId === 'party');
-    return !promoSoldOutLive && (inCart || currentFull);
+    return !promoSoldOutLive && inCart;
   }
 
   function selectBox(boxId) {
@@ -380,13 +379,11 @@
         `;
       }).join('');
     } else {
-      cartEl.innerHTML = '<p class="text-xs text-[#6E3B23]">No boxes added yet—complete a box and click <strong>+ Add Box to Order</strong> (or send directly for a single box).</p>';
+      cartEl.innerHTML = '<p class="text-xs text-[#6E3B23]">No boxes added yet—complete a box and click <strong>+ Add Box to Order</strong>.</p>';
     }
 
     const cartTotal = state.cart.reduce((sum, item) => sum + item.price, 0);
-    const includeBuilder = state.cart.length < MAX_BOXES_PER_ORDER && total === box.count;
-    const displayTotal = cartTotal + (includeBuilder ? box.price : 0);
-    document.getElementById('summary-price-badge').textContent = '$' + displayTotal;
+    document.getElementById('summary-price-badge').textContent = '$' + cartTotal;
 
     const payEl = document.querySelector('input[name="paymentMethod"]:checked');
     if (payEl) document.getElementById('summary-payment').textContent = payEl.value;
@@ -535,28 +532,10 @@
     const errEl = document.getElementById('order-form-error');
     errEl.classList.add('hidden');
 
-    const box = BOXES[state.boxId];
-    const total = totalSelected();
     let boxesToSubmit = [...state.cart];
 
-    if (boxesToSubmit.length < MAX_BOXES_PER_ORDER) {
-      if (total === box.count) {
-        boxesToSubmit.push({
-          boxId: box.id,
-          name: box.name,
-          count: box.count,
-          price: box.price,
-          counts: { ...state.counts }
-        });
-      } else if (total > 0 && !box.locked) {
-        errEl.textContent = `Finish selecting ${box.count} cookies for your current ${box.name} (${total}/${box.count}), or click Reset.`;
-        errEl.classList.remove('hidden');
-        return;
-      }
-    }
-
     if (!boxesToSubmit.length) {
-      errEl.textContent = 'Please select a box and flavors before sending your order request.';
+      errEl.textContent = 'Please click "+ Add Box to Order" to add at least one box to your order first.';
       errEl.classList.remove('hidden');
       return;
     }
