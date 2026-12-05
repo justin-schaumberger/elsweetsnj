@@ -72,7 +72,7 @@
     } catch (e) {}
   }
 
-  state.reviews = FEATURED_REVIEWS.concat(loadStorage('elsweets_reviews_v1', []));
+  state.reviews = [...FEATURED_REVIEWS];
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -751,14 +751,18 @@
   });
 
   async function checkPromoStatus() {
-    if (PROMO_SOLD_OUT || !state.webhookUrl) return;
+    if (!state.webhookUrl) return;
     try {
       const res = await fetch(state.webhookUrl);
       const data = await res.json();
-      if (typeof data.promoSoldOut === 'boolean') {
+      if (!PROMO_SOLD_OUT && typeof data.promoSoldOut === 'boolean') {
         promoSoldOutLive = data.promoSoldOut;
         renderScheduleAndPromo();
         renderOrderBuilder();
+      }
+      if (Array.isArray(data.reviews)) {
+        state.reviews = FEATURED_REVIEWS.concat(data.reviews);
+        renderReviews();
       }
     } catch (err) {}
   }
