@@ -1,6 +1,6 @@
 (function () {
   // === CONFIGURATION ===
-  const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzPGsUoaNLUWa5CfBZCYkUvWdJgRZTVBbs7E7HDETR8xUuJnkigCVRBsrp4B2qNvtx6/exec';
+  const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwNBCs4qx_nd8M85RBUBjW8xzxcT_GnN5VlibNulWlv57gh9S6Qb2NQV2vok76wlTRyqw/exec';
   const VENMO_HANDLE = '@Ellie-Schaumberger';
   const ZELLE_INFO = '2017259006';
 
