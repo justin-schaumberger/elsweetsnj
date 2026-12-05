@@ -41,7 +41,7 @@
     { id: 'bb_choc_chip', name: 'Brown Butter Chocolate Chip', short: 'BB Choc Chip', img: 'assets/images/cookie_bb_choc_chip.png' },
     { id: 'cookies_cream', name: 'Cookies & Cream', short: 'Cookies & Cream', img: 'assets/images/cookie_cookies_cream.png' },
     { id: 'kinder_bueno', name: 'Kinder Bueno', short: 'Kinder Bueno', img: 'assets/images/cookie_kinder_bueno.png' },
-    { id: 'biscoff', name: 'Brown Butter Biscoff Cookie Butter', short: 'BB Biscoff', img: 'assets/images/cookie_biscoff.png' }
+    { id: 'biscoff', name: 'Brown Butter Biscoff', short: 'BB Biscoff', img: 'assets/images/cookie_biscoff.png' }
   ];
 
   // Add approved real customer reviews here when ready (first name or initials only):
